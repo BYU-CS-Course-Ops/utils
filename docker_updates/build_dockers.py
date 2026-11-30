@@ -245,7 +245,7 @@ def collect_docker_files(files: str, root: Path) -> set[Path]:
     updated_docker_files = {
         file.resolve()
         for file in changed_files
-        if file.is_file and file.name.startswith('build') and file.name.endswith('docker.sh')
+        if file.is_file() and file.name.startswith('build') and file.name.endswith('docker.sh')
     }
 
     # Get docker files from changed assignments
